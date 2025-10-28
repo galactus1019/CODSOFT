@@ -1,0 +1,173 @@
+/*================================
+  GLOBAL STYLES & RESET
+================================*/
+
+:root {
+    --bg-color: #f0f2f5;
+    --calc-bg: #ffffff;
+    --primary-color: #2c3e50; /* Dark background for calculator */
+    --accent-color: #3498db; /* Blue for operators */
+    --equals-color: #e74c3c; /* Red for equals button */
+    --clear-color: #f39c12; /* Orange for clear button */
+    --text-color: #2c3e50;
+    --light-text: #ecf0f1;
+    --border-radius: 12px;
+    --transition: all 0.1s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/*================================
+  CALCULATOR CONTAINER
+================================*/
+
+.calculator {
+    background-color: var(--calc-bg);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    width: 90%;
+    max-width: 350px; /* Max width for desktop viewing */
+}
+
+h2 {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+/*================================
+  DISPLAY SCREEN
+================================*/
+
+.display {
+    margin-bottom: 20px;
+}
+
+#display {
+    width: 100%;
+    height: 70px;
+    background-color: #ecf0f1; /* Light gray background */
+    border: none;
+    border-radius: 8px;
+    text-align: right;
+    padding: 10px 20px;
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--text-color);
+    /* Prevents input from being highlighted/edited */
+    -webkit-user-select: none; 
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none; 
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/*================================
+  BUTTONS GRID
+================================*/
+
+.buttons {
+    display: grid;
+    /* 4 columns of equal width */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 10px; /* Space between buttons */
+}
+
+.btn {
+    padding: 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 700;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Styling for number and decimal buttons */
+.btn-number {
+    background-color: #f7f7f7;
+    color: var(--text-color);
+}
+
+.btn-number:hover {
+    background-color: #e0e0e0;
+}
+
+/* Styling for operator buttons */
+.btn-operator {
+    background-color: var(--accent-color);
+    color: var(--light-text);
+}
+
+.btn-operator:hover {
+    background-color: #2980b9;
+}
+
+/* Styling for clear button */
+.btn-clear {
+    background-color: var(--clear-color);
+    color: var(--light-text);
+}
+
+.btn-clear:hover {
+    background-color: #d35400;
+}
+
+/* Styling for equals button */
+.btn-equals {
+    background-color: var(--equals-color);
+    color: var(--light-text);
+}
+
+.btn-equals:hover {
+    background-color: #c0392b;
+}
+
+/* Utility class for spanning columns (used on 0 and C buttons) */
+.span-2 {
+    grid-column: span 2;
+}
+
+/* Add active state for touch/click feedback */
+.btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/*================================
+  RESPONSIVENESS (Mobile Scaling)
+================================*/
+
+@media (max-width: 400px) {
+    .calculator {
+        max-width: 95%;
+        padding: 15px;
+    }
+
+    .btn {
+        padding: 15px;
+        font-size: 1.1em;
+    }
+
+    #display {
+        height: 60px;
+        font-size: 1.8em;
+        padding: 10px 15px;
+    }
+}

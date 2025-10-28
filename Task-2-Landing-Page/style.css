@@ -1,0 +1,488 @@
+/*================================
+  GLOBAL STYLES & RESET
+================================*/
+
+/* Define a modern color palette */
+:root {
+    --primary-color: #4a55e2; /* Deep Blue/Violet for main CTA and accents */
+    --secondary-color: #6a6e76; /* Dark Gray for secondary text */
+    --accent-color: #ffc107; /* Amber for highlights */
+    --text-dark: #1f2937;
+    --text-light: #f9fafb;
+    --bg-light: #f3f4f6;
+    --spacing-lg: 80px;
+    --spacing-md: 40px;
+    --radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--text-light);
+    scroll-behavior: smooth;
+}
+
+/* Reusable container */
+.container {
+    width: 90%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: var(--spacing-lg) 0;
+}
+
+/* Headings and Links */
+h2 {
+    font-size: 2.8em;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-dark);
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+/* Utility Class */
+.bg-light {
+    background-color: var(--bg-light);
+}
+
+/* Button Styling (Reusable CTA) */
+.cta-button {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+}
+
+/* Primary CTA */
+.primary-cta, .final-cta {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    box-shadow: 0 4px 15px rgba(74, 85, 226, 0.4);
+}
+
+.primary-cta:hover, .final-cta:hover {
+    background-color: #5d67f5; /* Slightly lighter shade */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 85, 226, 0.6);
+}
+
+/* Secondary CTA (used in nav/about) */
+.nav-cta, .secondary-cta {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.nav-cta:hover, .secondary-cta:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+
+/*================================
+  1. HEADER & NAVIGATION
+================================*/
+
+.main-header {
+    background-color: var(--text-light);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo {
+    font-size: 1.7em;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 35px;
+}
+
+.nav-links a {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+
+/*================================
+  2. HERO SECTION
+================================*/
+
+.hero-section {
+    padding: 100px 0 120px 0;
+    background-color: var(--text-light);
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    text-align: left;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 3.8em;
+    margin-bottom: 20px;
+    text-align: left;
+    color: var(--text-dark);
+}
+
+.hero-text .highlight {
+    color: var(--primary-color);
+}
+
+.subheading {
+    font-size: 1.5em;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: var(--secondary-color);
+}
+
+.description {
+    font-size: 1.1em;
+    margin-bottom: 40px;
+    color: #4b5563;
+}
+
+.hero-image {
+    flex: 1;
+    text-align: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+}
+
+
+/*================================
+  3. FEATURES SECTION
+================================*/
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding-top: var(--spacing-md);
+}
+
+.feature-card {
+    background: var(--text-light);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.icon-placeholder {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.feature-card h3 {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+.feature-card p {
+    color: var(--secondary-color);
+}
+
+
+/*================================
+  4. ABOUT SECTION
+================================*/
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: var(--spacing-lg) 0;
+}
+
+.about-text {
+    flex: 2;
+}
+
+.about-text h2 {
+    text-align: left;
+}
+
+.about-text p {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+
+/*================================
+  5. TESTIMONIALS SECTION
+================================*/
+
+.testimonials-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding-top: 20px;
+}
+
+.testimonial-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    flex: 1;
+    max-width: 500px;
+}
+
+.quote {
+    font-style: italic;
+    margin-bottom: 20px;
+    color: #4b5563;
+    line-height: 1.8;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    border: 2px solid var(--accent-color);
+}
+
+.user-name {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.user-title {
+    font-size: 0.9em;
+    color: var(--secondary-color);
+    margin-left: 10px;
+}
+
+
+/*================================
+  6. FINAL CTA SECTION
+================================*/
+
+.final-cta-section {
+    text-align: center;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 80px 0;
+}
+
+.final-cta-section h2 {
+    color: var(--text-light);
+    font-size: 2.5em;
+}
+
+.final-cta-section p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.final-cta {
+    background-color: var(--accent-color);
+    color: var(--text-dark);
+}
+
+.final-cta:hover {
+    background-color: #ffca28; /* Slightly lighter accent */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+/*================================
+  7. FOOTER SECTION
+================================*/
+
+.main-footer {
+    background-color: var(--text-dark);
+    padding: 30px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0; /* Remove container default padding here */
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    margin-right: 20px;
+    font-size: 0.9em;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color);
+}
+
+.copyright {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9em;
+}
+
+
+/*================================
+  MEDIA QUERIES (RESPONSIVENESS)
+================================*/
+
+@media (max-width: 992px) {
+    /* Tablet adjustments */
+    .container {
+        padding: 60px 0;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text h1, .hero-text h2 {
+        text-align: center;
+        font-size: 3em;
+    }
+
+    .about-content {
+        flex-direction: column-reverse; /* Text first on mobile */
+        text-align: center;
+    }
+
+    .about-text h2 {
+        text-align: center;
+    }
+
+    .about-image {
+        margin-bottom: 40px;
+    }
+
+    .testimonials-grid {
+        flex-direction: column;
+        gap: 30px;
+        align-items: center;
+    }
+    
+    .testimonial-card {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 650px) {
+    /* Mobile adjustments */
+
+    .header-container {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+    
+    .navbar {
+        order: 3; /* Move nav below logo */
+        margin: 15px 0;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .nav-links li {
+        margin: 0 10px;
+    }
+
+    .nav-cta {
+        order: 2;
+    }
+    
+    .hero-text h1 {
+        font-size: 2.2em;
+    }
+
+    .subheading {
+        font-size: 1.2em;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        margin-bottom: 15px;
+    }
+
+    .footer-links a {
+        margin: 0 8px;
+        display: inline-block;
+    }
+}
